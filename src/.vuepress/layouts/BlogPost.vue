@@ -1,32 +1,33 @@
 <template>
   <BaseLayout>
-    <template #sidebar-bottom>
-      <section class="vp-sidebar-group">
-        <p class="vp-sidebar-item vp-sidebar-heading">About</p>
-        <ul class="post-metadata__list">
-          <li class="post-metadata__item">
-            Authored
-            <DateTime class="post-metadata__date" :time="frontmatter.date" />
-          </li>
+    <!--
+      The theme no longer has a sidebar by default, so the post metadata which
+      used to live at the bottom of the sidebar is shown above the content.
+    -->
+    <template #doc-before>
+      <ul class="post-metadata">
+        <li class="post-metadata__item">
+          Authored
+          <DateTime class="post-metadata__date" :time="frontmatter.date" />
+        </li>
 
-          <li class="post-metadata__item">
-            <span class="tag" v-for="tag in frontmatter.tags || []"
-              >#{{ tag }}</span
-            >
-          </li>
-        </ul>
-      </section>
+        <li class="post-metadata__item" v-if="(frontmatter.tags || []).length">
+          <span class="tag" v-for="tag in frontmatter.tags || []" :key="tag"
+            >#{{ tag }}</span
+          >
+        </li>
+      </ul>
     </template>
 
-    <template #page-bottom>
-      <AboutMe />
+    <template #doc-after>
+      <AboutMe class="layout-about-me" />
     </template>
   </BaseLayout>
 </template>
 
 <script lang="ts">
-import { defineComponent, computed } from "vue"
-import { usePageFrontmatter } from "@vuepress/client"
+import { defineComponent } from "vue"
+import { usePageFrontmatter } from "vuepress/client"
 import BaseLayout from "@vuepress/theme-default/layouts/Layout.vue"
 
 export default defineComponent({
@@ -45,23 +46,29 @@ export default defineComponent({
 </script>
 
 <style>
-.post-metadata__list {
-    margin: 0;
-}
-
-.post-metadata__item {
-  padding: .2rem 1rem;
+.post-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin: 0 0 1.5rem;
+  padding: 0 0 0.75rem;
   list-style: none;
+  border-bottom: 1px solid var(--vp-c-divider);
+  color: var(--vp-c-text-2);
+  font-size: 0.9rem;
 }
 
 .post-metadata__date {
-  font-size: 0.9rem;
-  opacity: 0.7;
+  opacity: 0.8;
 }
 
-.tag {
-  font-size: 0.9rem;
+.post-metadata .tag {
   font-weight: bold;
-  margin: 0 5px;
+  margin-right: 0.5rem;
+}
+
+.layout-about-me {
+  margin-top: 3rem;
 }
 </style>

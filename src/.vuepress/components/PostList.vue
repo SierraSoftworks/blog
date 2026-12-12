@@ -60,7 +60,7 @@ export default {
     }
 
     .posts-list .post__title a {
-        color: var(--c-text);
+        color: var(--vp-c-text-1);
     }
 
     .posts-list .post__excerpt .header-anchor {

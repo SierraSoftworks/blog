@@ -1,0 +1,110 @@
+/**
+ * Custom styles and palette.
+ *
+ * @vuepress/theme-default loads `.vuepress/styles/index.css` after its own
+ * styles, so the CSS variables here override the theme's defaults.
+ * ref: https://ecosystem.vuejs.press/themes/default/
+ */
+
+:root {
+  scroll-behavior: smooth;
+
+  /* Sierra Softworks brand colours (light mode) */
+  --c-brand: #0F5A80;
+  --c-brand-light: #117bb0;
+  --c-brand-dark: #104a67;
+
+  --vp-c-brand: var(--c-brand);
+  --vp-c-brand-hover: var(--c-brand-light);
+  --vp-c-brand-bg: var(--c-brand);
+  --vp-c-brand-soft: rgb(15 90 128 / 14%);
+
+  /* The theme's hero title gradient defaults to the VuePress green */
+  --vp-home-hero-name-background: linear-gradient(120deg, var(--c-brand-light) 30%, #343a42);
+}
+
+[data-theme="dark"] {
+  --c-brand: #1FB3FF;
+  --c-brand-light: #49b5eb;
+  --c-brand-dark: #0F5A80;
+
+  --vp-c-brand: var(--c-brand);
+  --vp-c-brand-hover: var(--c-brand-light);
+  /* Keep white button text readable on the brand background in dark mode */
+  --vp-c-brand-bg: var(--c-brand-dark);
+  --vp-c-brand-soft: rgb(31 179 255 / 16%);
+
+  --vp-home-hero-name-background: linear-gradient(120deg, var(--c-brand) 30%, #8f97a1);
+}
+
+.vp-navbar-title .title {
+  font-weight: lighter;
+}
+
+blockquote {
+  border-left: 4px solid var(--vp-c-border);
+  padding: 1rem 2rem;
+  margin-left: 0;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-style: italic;
+  font-size: 1.2rem;
+}
+
+/* A shine animation across the home page hero buttons */
+.vp-hero a.vp-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.vp-hero a.vp-button::before {
+  animation: button-shine-later 5.7s ease-in-out infinite;
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, var(--vp-c-brand-soft), transparent);
+  pointer-events: none;
+}
+
+.vp-hero a.vp-button.brand::before {
+  animation: button-shine 5.7s ease-in-out infinite;
+  background: linear-gradient(120deg, transparent, rgb(255 255 255 / 35%), transparent);
+}
+
+@keyframes button-shine {
+  0% {
+    left: -100%;
+  }
+  12%,
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes button-shine-later {
+  0%,
+  8% {
+    left: -100%;
+  }
+  20%,
+  100% {
+    left: 100%;
+  }
+}
+
+div[class*="language-ascii"] pre {
+  line-height: 1em;
+}
+
+div > figure,
+div > img {
+  display: block;
+  margin: 0 auto;
+}
+
+div > img {
+  border-radius: 5px;
+  box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.3);
+}

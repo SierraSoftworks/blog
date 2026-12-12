@@ -1,6 +1,6 @@
 import { defineUserConfig, PageHeader } from 'vuepress'
 import { viteBundler } from '@vuepress/bundler-vite'
-import { defaultTheme } from '@vuepress/theme-default'
+import { defaultTheme, getEditLinkPattern } from '@vuepress/theme-default'
 import { path } from '@vuepress/utils'
 import katex from 'katex/dist/katex.mjs'
 
@@ -35,7 +35,17 @@ export default defineUserConfig({
     }]
   ],
 
-  bundler: viteBundler(),
+  bundler: viteBundler({
+    viteOptions: {
+      ssr: {
+        // @vuepress/theme-default's client imports @vuepress/theme-helper/client,
+        // which imports the generated `@temp/theme-helper` module. That alias only
+        // resolves when the package is bundled, so it can't be left external
+        // during SSR (the build otherwise fails with ERR_MODULE_NOT_FOUND).
+        noExternal: ['@vuepress/theme-helper'],
+      },
+    },
+  }),
 
   extendsMarkdown(md, app) {
     md
@@ -68,16 +78,20 @@ export default defineUserConfig({
   },
 
   theme: defaultTheme({
-    logo: 'https://cdn.sierrasoftworks.com/logos/icon.png',
-    logoDark: 'https://cdn.sierrasoftworks.com/logos/icon_light.png',
+    logo: {
+      light: 'https://cdn.sierrasoftworks.com/logos/icon.png',
+      dark: 'https://cdn.sierrasoftworks.com/logos/icon_light.png',
+      alt: 'Sierra Softworks',
+    },
 
-    repo: "https://github.com/SierraSoftworks",
-    repoLabel: "GitHub",
+    socialLinks: [
+      { icon: "github", link: "https://github.com/SierraSoftworks", ariaLabel: "GitHub" },
+    ],
 
-    docsRepo: "SierraSoftworks/blog",
-    docsDir: "src",
-
-    editLinkText: "Suggest a change to this page",
+    editLink: {
+      pattern: getEditLinkPattern({ repo: "SierraSoftworks/blog", branch: "main", dir: "src" }),
+      text: "Suggest a change to this page",
+    },
 
     lastUpdated: true,
     contributors: false,
@@ -86,17 +100,17 @@ export default defineUserConfig({
       '/archive.md',
       {
         text: "Projects",
-        children: [
+        items: [
           {
             text: "Services",
-            children: [
+            items: [
               "/projects/bender.md",
               "/projects/tailservice.md"
             ]
           },
           {
             text: "Tooling",
-            children: [
+            items: [
               "/projects/git-tool.md",
               "/projects/github-backup.md",
               "/projects/minback.md"
@@ -104,14 +118,14 @@ export default defineUserConfig({
           },
           {
             text: "Libraries",
-            children: [
+            items: [
               "/projects/bash-cli.md",
               "/projects/human-errors.md"
             ]
           },
           {
             text: "Legacy",
-            children: [
+            items: [
               "/projects/arma2ml.md",
               "/projects/coremonitor.md",
               "/projects/expressgate.md",
@@ -122,17 +136,17 @@ export default defineUserConfig({
       },
       {
         text: "Licenses",
-        children: [
+        items: [
           {
             text: "Open Source",
-            children: [
+            items: [
               "/licenses/mit.md",
               "/licenses/gpl3.md",
             ]
           },
           {
             text: "Commercial",
-            children: [
+            items: [
               "/licenses/general.md",
             ]
           }
