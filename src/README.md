@@ -3,7 +3,7 @@ title: Sierra Softworks Blog
 description: |
     The official Sierra Softworks blog, written by Benjamin Pannell.
 editLink: false
-home: true
+type: home
 
 heroText: "Welcome"
 tagline: "Follow us in building better services and stronger teams at scale."
