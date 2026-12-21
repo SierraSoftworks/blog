@@ -27,7 +27,7 @@
     "cspell": "^10.7.0",
     "dayjs": "^1.11.23",
     "markdown-it-abbr": "^2.0.0",
-    "markdown-it-footnote": "^4.0.0",
+    "markdown-it-footnote": "^4.1.0",
     "markdownlint-cli2": "0.24.2",
     "mermaid": "^13.0.0",
     "vuepress": "2.0.0-rc.33"
