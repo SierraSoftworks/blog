@@ -33,7 +33,7 @@
     "vuepress": "2.0.0-rc.33"
   },
   "dependencies": {
-    "katex": "^0.19.1",
+    "katex": "^0.19.2",
     "markdown-it-texmath": "^1.0.0"
   },
   "overrides": {
